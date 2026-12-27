@@ -1,0 +1,65 @@
+media:
+  input: public/images
+  output: /images
+content:
+  - name: products
+    label: Products
+    type: collection
+    path: src/data/products
+    filename: "{primary}.json"
+    fields:
+      - name: slug
+        type: string
+      - name: name
+        type: string
+      - name: category
+        type: string
+      - name: price
+        type: string
+      - name: summary
+        type: text
+      - name: description
+        type: text
+      - name: features
+        type: string
+        list: true
+      - name: image
+        type: image
+      - name: gallery
+        type: image
+        list: true
+      - name: featured
+        type: boolean
+  - name: site
+    label: Site information
+    type: file
+    path: src/data/site.json
+    fields:
+      - name: nameZh
+        type: string
+      - name: nameEn
+        type: string
+      - name: founded
+        type: string
+      - name: tagline
+        type: text
+      - name: positioning
+        type: text
+      - name: description
+        type: text
+      - name: certifications
+        type: string
+        list: true
+      - name: markets
+        type: string
+        list: true
+      - name: addressZh
+        type: string
+      - name: addressEn
+        type: string
+      - name: phone
+        type: string
+      - name: phoneInternational
+        type: string
+      - name: email
+        type: string
