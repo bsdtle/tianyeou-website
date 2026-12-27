@@ -1,0 +1,12 @@
+{
+  "slug": "wooden-tray",
+  "name": "客製化扣件",
+  "category": "OEM／ODM",
+  "price": "依圖面報價",
+  "summary": "從設計、開模到量產，協助完成專屬扣件。",
+  "description": "依據客戶圖面、材料與使用環境，提供特殊扣件與客製零件的開發製造服務，協助產品從樣品驗證走向穩定量產。",
+  "features": ["圖面評估", "模具開發", "樣品至量產"],
+  "image": "/images/product-custom-part.svg",
+  "gallery": ["/images/product-custom-part.svg"],
+  "featured": false
+}

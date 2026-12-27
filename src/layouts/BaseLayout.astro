@@ -1,0 +1,103 @@
+---
+interface Props {
+  title?: string;
+  description?: string;
+}
+
+import site from '../data/site.json';
+
+const {
+  title = `${site.nameZh}｜${site.nameEn}`,
+  description = site.description,
+} = Astro.props;
+const base = import.meta.env.BASE_URL;
+---
+
+<!doctype html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width" />
+    <meta name="description" content={description} />
+    <meta name="generator" content={Astro.generator} />
+    <link rel="icon" type="image/svg+xml" href={`${base}favicon.svg`} />
+    <title>{title}</title>
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href={base}>
+        <img class="brand-logo" src={`${base}images/tianyeou-logo.png`} alt={site.nameZh} />
+        <span class="brand-name">{site.nameZh}<small>Since {site.founded}</small></span>
+      </a>
+      <nav aria-label="主要導覽">
+        <a href={`${base}products`}>商品</a>
+        <a href={`${base}#about`}>關於我們</a>
+        <a href={`${base}#contact`}>聯絡方式</a>
+      </nav>
+    </header>
+    <main><slot /></main>
+    <footer class="site-footer">
+      <p>{site.nameZh}</p>
+      <p>{site.nameEn} · Since {site.founded}</p>
+    </footer>
+  </body>
+</html>
+
+<style is:global>
+  @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Playfair+Display:wght@500;600&display=swap');
+
+  :root {
+    --ink: #25231f;
+    --muted: #746e64;
+    --paper: #fbf8f2;
+    --line: #e7dfd2;
+    --accent: #a26745;
+    --accent-dark: #77442e;
+    --surface: #f1ebe1;
+  }
+
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    color: var(--ink);
+    background: var(--paper);
+    font-family: 'Noto Sans TC', system-ui, sans-serif;
+    line-height: 1.7;
+  }
+  a { color: inherit; text-decoration: none; }
+  .site-header, .site-footer {
+    width: min(1160px, calc(100% - 40px));
+    margin: 0 auto;
+  }
+  .site-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 28px 0;
+  }
+  .brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .brand-logo { width: 68px; height: 46px; object-fit: contain; }
+  .brand-name { font-size: .98rem; font-weight: 700; letter-spacing: .04em; }
+  .brand-name small { display: block; color: var(--accent); font-size: .62rem; font-weight: 500; letter-spacing: .1em; text-transform: uppercase; }
+  nav { display: flex; gap: 26px; font-size: .92rem; color: var(--muted); }
+  nav a:hover { color: var(--accent-dark); }
+  .site-footer {
+    display: flex;
+    justify-content: space-between;
+    border-top: 1px solid var(--line);
+    color: var(--muted);
+    font-size: .88rem;
+    padding: 24px 0 38px;
+    margin-top: 100px;
+  }
+  @media (max-width: 640px) {
+    .site-header { width: min(100% - 28px, 1160px); }
+    nav { gap: 14px; font-size: .8rem; }
+    .site-footer { display: block; width: min(100% - 28px, 1160px); }
+  }
+</style>

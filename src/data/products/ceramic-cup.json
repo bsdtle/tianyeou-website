@@ -1,0 +1,12 @@
+{
+  "slug": "ceramic-cup",
+  "name": "精密特殊螺絲",
+  "category": "特殊扣件",
+  "price": "依圖面報價",
+  "summary": "依客戶圖面開模，製造高精度特殊螺絲。",
+  "description": "透過精密冷鍛製程與客製化模具，滿足不同產業對特殊頭型、螺紋與尺寸精度的需求，適用於 OEM／ODM 專案。",
+  "features": ["依圖面開模", "精密冷鍛成形", "支援 OEM／ODM"],
+  "image": "/images/product-fastener.svg",
+  "gallery": ["/images/product-fastener.svg"],
+  "featured": true
+}

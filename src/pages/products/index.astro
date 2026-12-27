@@ -1,0 +1,38 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import site from '../../data/site.json';
+const products = Object.values(import.meta.glob('../../data/products/*.json', { eager: true, import: 'default' }));
+const base = import.meta.env.BASE_URL;
+const imagePath = (path) => `${base}${path.replace(/^\//, '')}`;
+---
+<BaseLayout title={`產品與服務｜${site.nameZh}`}>
+  <section class="listing">
+    <p class="eyebrow">The collection</p><h1>所有商品</h1>
+    <p class="lead">從日常器物到布品配件，挑選那些會讓生活變得更好的小東西。</p>
+    <div class="product-grid">
+      {products.map((product) => (
+        <a class="product-card" href={`/products/${product.slug}`}>
+          <div class="product-image"><img src={imagePath(product.image)} alt={product.name} /></div>
+          <div class="product-meta"><div><p class="category">{product.category}</p><h2>{product.name}</h2></div><p class="price">{product.price}</p></div>
+          <p class="summary">{product.summary}</p>
+        </a>
+      ))}
+    </div>
+  </section>
+</BaseLayout>
+<style>
+  .listing { width: min(1160px, calc(100% - 40px)); margin: 0 auto; padding: 80px 0 40px; }
+  .eyebrow, .category { color: var(--accent); text-transform: uppercase; letter-spacing: .13em; font-size: .72rem; font-weight: 700; }
+  h1 { margin: 0 0 18px; font-family: 'Playfair Display', serif; font-size: clamp(3rem, 7vw, 5rem); font-weight: 500; letter-spacing: -.04em; }
+  .lead { max-width: 470px; color: var(--muted); margin-bottom: 60px; }
+  .product-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 42px 28px; }
+  .product-image { aspect-ratio: 1.15; display: grid; place-items: center; background: var(--surface); overflow: hidden; }
+  .product-image img { width: 75%; height: 75%; object-fit: contain; transition: transform .45s; }
+  .product-card:hover .product-image img { transform: scale(1.05); }
+  .product-meta { display: flex; justify-content: space-between; gap: 20px; padding-top: 15px; }
+  .category { margin: 0 0 3px; font-size: .62rem; }
+  h2 { margin: 0; font-size: 1.12rem; font-weight: 500; }
+  .price, .summary { color: var(--muted); font-size: .86rem; }
+  .summary { margin: -3px 0 0; }
+  @media (max-width: 640px) { .listing { width: min(100% - 28px, 1160px); padding-top: 50px; } .product-grid { grid-template-columns: 1fr; } }
+</style>

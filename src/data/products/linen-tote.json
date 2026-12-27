@@ -1,0 +1,12 @@
+{
+  "slug": "linen-tote",
+  "name": "精密冷鍛零件",
+  "category": "冷鍛零件",
+  "price": "依圖面報價",
+  "summary": "高效率冷鍛成形，兼顧尺寸精度與材料強度。",
+  "description": "針對客戶圖面與應用需求規劃冷鍛製程，從材料、模具到成品檢驗，提供穩定且可量產的精密冷鍛零件。",
+  "features": ["高精度成形", "穩定量產", "客製化製程規劃"],
+  "image": "/images/product-cold-forged.svg",
+  "gallery": ["/images/product-cold-forged.svg"],
+  "featured": true
+}
